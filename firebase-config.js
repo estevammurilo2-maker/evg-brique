@@ -1,12 +1,7 @@
-// ============================================================
-// EVG Brique - Configuração do Firebase
-// Troque cada "COLE_AQUI" pelos valores que o Firebase te mostrar.
-// (O passo a passo explica onde achar. Mantenha as aspas!)
-// ============================================================
 export const firebaseConfig = {
-  apiKey: "COLE_AQUI",
-  authDomain: "COLE_AQUI",
-  projectId: "COLE_AQUI",
-  messagingSenderId: "COLE_AQUI",
-  appId: "COLE_AQUI"
+  apiKey: "AIzaSyB4r6SUva-v3VY3JNDQM140GIL17elORyA",
+  authDomain: "evg-briques.firebaseapp.com",
+  projectId: "evg-briques",
+  messagingSenderId: "461515983629",
+  appId: "1:461515983629:web:2f8e7150cac9297ceafe44"
 };
