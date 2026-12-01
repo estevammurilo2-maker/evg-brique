@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EVG Brique - Venda pra gente</title>
+<meta name="description" content="Quer vender seu Xbox, console, celular ou eletrônico? Envie as fotos e receba uma proposta da EVG Brique. Avaliação grátis e sem compromisso.">
+<meta property="og:title" content="EVG Brique - Venda pra gente">
+<meta property="og:description" content="Envie as fotos do seu produto e receba uma proposta. Avaliação grátis e sem compromisso.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0b0b'/%3E%3Ctext x='32' y='42' font-size='26' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23d4af37'%3EEVG%3C/text%3E%3C/svg%3E">
 <style>
   :root { --preto:#0b0b0b; --card:#161616; --dourado:#d4af37; --dourado2:#f1d77a; --texto:#f2f2f2; --cinza:#a9a9a9; }
   * { box-sizing: border-box; }
@@ -13,6 +18,7 @@
   .logo span { color:var(--texto); }
   .linha { width:80px; height:3px; background:linear-gradient(90deg,var(--dourado),var(--dourado2)); margin:12px auto; border-radius:2px; }
   header p { color:var(--cinza); margin:6px auto 0; max-width:480px; }
+  .selo { display:inline-block; margin-top:14px; padding:8px 16px; border:1px solid var(--dourado); border-radius:30px; color:var(--dourado2); font-size:14px; font-weight:bold; }
   main { max-width:560px; margin:0 auto; padding:16px; }
   form { background:var(--card); border:1px solid #2a2a2a; border-radius:14px; padding:20px; }
   label { display:block; margin:16px 0 6px; color:var(--dourado2); font-weight:bold; font-size:15px; }
@@ -23,28 +29,41 @@
   input:focus, textarea:focus, select:focus { outline:2px solid var(--dourado); }
   textarea { min-height:100px; resize:vertical; }
   input[type=file] { width:100%; color:var(--cinza); font-size:14px; }
-  button {
-    width:100%; margin-top:24px; padding:15px; border:0; border-radius:10px; font-size:18px; font-weight:bold; cursor:pointer;
+  .valor { position:relative; }
+  .valor span { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--dourado2); font-weight:bold; }
+  .valor input { padding-left:42px; }
+  .aceite { font-weight:normal; display:flex; gap:10px; align-items:flex-start; margin-top:20px; color:var(--cinza); font-size:13px; }
+  .aceite input { margin-top:3px; width:18px; height:18px; accent-color:var(--dourado); flex:none; }
+  .armadilha { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  button.enviar {
+    width:100%; margin-top:20px; padding:15px; border:0; border-radius:10px; font-size:18px; font-weight:bold; cursor:pointer;
     background:linear-gradient(90deg,var(--dourado),var(--dourado2)); color:#111;
   }
-  button:disabled { opacity:.6; cursor:wait; }
+  button.enviar:disabled { opacity:.6; cursor:wait; }
   #msg { margin-top:16px; padding:12px; border-radius:8px; display:none; text-align:center; }
   #msg.ok { display:block; background:#1d2b14; color:#b8f08a; border:1px solid #3d5a25; }
   #msg.erro { display:block; background:#2b1414; color:#ff9d9d; border:1px solid #5a2525; }
   #barra { height:8px; background:#222; border-radius:4px; overflow:hidden; margin-top:16px; display:none; }
   #barra div { height:100%; width:0; background:linear-gradient(90deg,var(--dourado),var(--dourado2)); transition:width .2s; }
-  footer { text-align:center; color:#666; font-size:13px; padding:24px 16px 40px; }
+  .confianca { display:grid; gap:10px; margin:22px 0 0; padding:0; list-style:none; }
+  .confianca li { background:var(--card); border:1px solid #2a2a2a; border-radius:10px; padding:12px 14px; color:var(--texto); font-size:14px; }
+  .confianca b { color:var(--dourado2); }
+  .contatos { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:24px 0 6px; }
+  .contatos a { text-decoration:none; padding:11px 20px; border-radius:30px; font-weight:bold; font-size:15px; border:1px solid var(--dourado); color:var(--dourado2); }
+  .contatos a.zap { background:linear-gradient(90deg,var(--dourado),var(--dourado2)); color:#111; border-color:transparent; }
+  footer { text-align:center; color:#777; font-size:13px; padding:12px 16px 40px; }
 </style>
 </head>
 <body>
 <header>
   <div class="logo">EVG <span>BRIQUE</span></div>
   <div class="linha"></div>
-  <p>Quer vender seu Xbox, console, game ou eletrônico? Preencha abaixo, mande fotos, e a gente te chama no WhatsApp com uma proposta.</p>
+  <p>Quer vender seu Xbox, console, celular, game ou eletrônico? Preencha abaixo, mande as fotos, e a gente te chama no WhatsApp com uma proposta.</p>
+  <div class="selo">Avaliação grátis e sem compromisso</div>
 </header>
 
 <main>
-  <form id="form">
+  <form id="form" autocomplete="off">
     <label for="nome">Seu nome</label>
     <input type="text" id="nome" required maxlength="80" placeholder="Ex: João Silva">
 
@@ -52,8 +71,21 @@
     <p class="dica">Com DDD. Ex: 11 91234-5678</p>
     <input type="tel" id="whatsapp" required maxlength="20" placeholder="(11) 91234-5678">
 
-    <label for="produto">O que você quer vender?</label>
-    <input type="text" id="produto" required maxlength="120" placeholder="Ex: Xbox Series S">
+    <label for="categoria">Categoria do produto</label>
+    <select id="categoria" required>
+      <option value="">Escolha...</option>
+      <option>Console de videogame</option>
+      <option>Jogo</option>
+      <option>Controle ou acessório</option>
+      <option>Celular</option>
+      <option>Notebook ou computador</option>
+      <option>Tablet</option>
+      <option>Outro eletrônico</option>
+    </select>
+
+    <label for="marcaModelo">Marca e modelo</label>
+    <p class="dica">Ex: Xbox Series S 512GB, iPhone 12 64GB</p>
+    <input type="text" id="marcaModelo" required maxlength="120" placeholder="Ex: Xbox Series S">
 
     <label for="estado">Estado do produto</label>
     <select id="estado" required>
@@ -64,18 +96,40 @@
       <option>Com defeito</option>
     </select>
 
+    <label for="valor">Valor que você pretende receber</label>
+    <p class="dica">Pode ser aproximado. A gente conversa e negocia.</p>
+    <div class="valor"><span>R$</span><input type="text" id="valor" inputmode="numeric" required maxlength="9" placeholder="1500"></div>
+
     <label for="descricao">Conte mais</label>
-    <p class="dica">Tempo de uso, o que acompanha (controle, cabos, caixa), se tem algum defeito, quanto você quer.</p>
+    <p class="dica">Tempo de uso, o que acompanha (controle, cabos, caixa) e se tem algum defeito.</p>
     <textarea id="descricao" maxlength="1500"></textarea>
 
     <label for="fotos">Fotos (de 1 a 4)</label>
     <p class="dica">Mostre o produto por todos os lados, com a tela ligada se tiver.</p>
     <input type="file" id="fotos" accept="image/*" multiple>
 
+    <div class="armadilha" aria-hidden="true">
+      <label for="empresa">Não preencha este campo</label>
+      <input type="text" id="empresa" tabindex="-1" autocomplete="off">
+    </div>
+
+    <label class="aceite">
+      <input type="checkbox" id="aceite" required>
+      <span>Concordo que a EVG Brique use meu nome, WhatsApp e as fotos apenas para avaliar este produto e entrar em contato comigo.</span>
+    </label>
+
     <div id="barra"><div></div></div>
-    <button type="submit" id="enviar">Enviar para avaliação</button>
+    <button type="submit" class="enviar" id="enviar">Enviar para avaliação</button>
     <div id="msg"></div>
   </form>
+
+  <ul class="confianca">
+    <li><b>Grátis e sem compromisso.</b> Você só vende se gostar da proposta.</li>
+    <li><b>Seus dados ficam protegidos.</b> Só a EVG Brique vê o que você envia.</li>
+    <li><b>Resposta pelo WhatsApp.</b> A gente avalia as fotos e te chama pra conversar.</li>
+  </ul>
+
+  <div class="contatos" id="contatos"></div>
 </main>
 
 <footer>EVG Brique • Compra e venda de eletrônicos e games</footer>
@@ -84,6 +138,28 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
+import { contato } from "./contato.js";
+
+// ----- Botões de contato (só aparecem se você preencheu o contato.js) -----
+(function () {
+  const box = document.getElementById("contatos");
+  const zap = String(contato.whatsapp || "").replace(/\D/g, "");
+  const ig = String(contato.instagram || "").replace(/[^A-Za-z0-9._]/g, "");
+  if (zap.length >= 12) {
+    const a = document.createElement("a");
+    a.className = "zap"; a.target = "_blank"; a.rel = "noopener";
+    a.href = "https://wa.me/" + zap + "?text=" + encodeURIComponent("Olá! Quero vender um produto para a EVG Brique.");
+    a.textContent = "Falar no WhatsApp";
+    box.appendChild(a);
+  }
+  if (ig && !/COLE/i.test(String(contato.instagram))) {
+    const a = document.createElement("a");
+    a.target = "_blank"; a.rel = "noopener";
+    a.href = "https://instagram.com/" + ig;
+    a.textContent = "Instagram @" + ig;
+    box.appendChild(a);
+  }
+})();
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
@@ -95,8 +171,11 @@ const barra = document.getElementById("barra");
 const barraInterna = barra.querySelector("div");
 
 const LIMITE_TOTAL = 900000; // o banco aceita ~1 MB por envio
+const ESPERA_MS = 60000;     // 1 envio por minuto neste aparelho
 
 function mostrar(tipo, texto) { msg.className = tipo; msg.textContent = texto; }
+function lerEspera() { try { return Number(localStorage.getItem("evg_ultimo") || 0); } catch (e) { return 0; } }
+function gravarEspera() { try { localStorage.setItem("evg_ultimo", String(Date.now())); } catch (e) {} }
 
 function lerImagem(file) {
   return new Promise((ok, erro) => {
@@ -133,9 +212,18 @@ form.addEventListener("submit", async (e) => {
   e.preventDefault();
   msg.className = ""; msg.style.display = "none";
 
+  // armadilha para robôs: pessoas não veem nem preenchem esse campo
+  if (document.getElementById("empresa").value) { form.reset(); return mostrar("ok", "Recebemos seu envio!"); }
+
+  const falta = ESPERA_MS - (Date.now() - lerEspera());
+  if (falta > 0) return mostrar("erro", "Aguarde " + Math.ceil(falta / 1000) + " segundos para enviar outro produto.");
+
   const fotos = Array.from(document.getElementById("fotos").files);
   if (fotos.length === 0) return mostrar("erro", "Envie pelo menos 1 foto do produto.");
   if (fotos.length > 4) return mostrar("erro", "Envie no máximo 4 fotos.");
+
+  const valor = document.getElementById("valor").value.replace(/\D/g, "");
+  if (!valor) return mostrar("erro", "Informe o valor que você pretende receber (só números).");
 
   btn.disabled = true; btn.textContent = "Enviando... aguarde";
   barra.style.display = "block"; barraInterna.style.width = "20%";
@@ -144,18 +232,23 @@ form.addEventListener("submit", async (e) => {
     const listaFotos = await prepararFotos(fotos);
     barraInterna.style.width = "70%";
 
+    const marcaModelo = document.getElementById("marcaModelo").value.trim();
     await addDoc(collection(db, "envios"), {
       nome: document.getElementById("nome").value.trim(),
       whatsapp: document.getElementById("whatsapp").value.trim(),
-      produto: document.getElementById("produto").value.trim(),
+      produto: marcaModelo,
+      categoria: document.getElementById("categoria").value,
+      marcaModelo: marcaModelo,
       estado: document.getElementById("estado").value,
+      valor: valor,
       descricao: document.getElementById("descricao").value.trim(),
       fotos: listaFotos,
-      video: null,
+      consentimento: true,
       status: "novo",
       criadoEm: serverTimestamp()
     });
 
+    gravarEspera();
     barraInterna.style.width = "100%";
     form.reset();
     mostrar("ok", "Recebemos seu envio! Em breve a EVG Brique te chama no WhatsApp.");

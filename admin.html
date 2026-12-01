@@ -37,6 +37,8 @@
   .negociando { background:#1f3a5a; color:#9fd0ff; }
   .fechado { background:#1d3a1d; color:#9ff09f; }
   .descartado { background:#333; color:#aaa; }
+  .barra-topo { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; }
+  .valor-pedido { font-size:18px; font-weight:bold; color:var(--dourado); margin:6px 0 0; }
   #vazio { text-align:center; color:var(--cinza); margin-top:40px; }
 </style>
 </head>
@@ -56,6 +58,16 @@
     <button class="sec" id="sair">Sair</button>
   </header>
   <main>
+    <div class="barra-topo">
+      <span id="contador" class="meta"></span>
+      <select id="filtro">
+        <option value="todos">Todos</option>
+        <option value="novo">Novos</option>
+        <option value="negociando">Em negociação</option>
+        <option value="fechado">Fechados</option>
+        <option value="descartado">Descartados</option>
+      </select>
+    </div>
     <div id="lista"></div>
     <div id="vazio" style="display:none">Nenhum envio ainda. Quando um cliente mandar, aparece aqui.</div>
   </main>
@@ -106,14 +118,23 @@ function linkWhatsApp(numero, produto) {
   return `https://wa.me/${d}?text=${texto}`;
 }
 
+let ultima = null;
+async function desenhar() {
+  if (!ultima) return;
+  const f = $("filtro").value;
+  const novos = ultima.docs.filter(d => (d.data().status || "novo") === "novo").length;
+  $("contador").textContent = novos + (novos === 1 ? " envio novo" : " envios novos") + " • " + ultima.size + " no total";
+  const docs = ultima.docs.filter(d => f === "todos" || (d.data().status || "novo") === f);
+  $("vazio").style.display = docs.length ? "none" : "block";
+  const cards = await Promise.all(docs.map(montarCard));
+  $("lista").innerHTML = "";
+  cards.forEach(c => $("lista").appendChild(c));
+}
+$("filtro").onchange = desenhar;
+
 function iniciar() {
   const q = query(collection(db, "envios"), orderBy("criadoEm", "desc"), limit(40));
-  parar = onSnapshot(q, async (snap) => {
-    $("vazio").style.display = snap.empty ? "block" : "none";
-    const cards = await Promise.all(snap.docs.map(montarCard));
-    $("lista").innerHTML = "";
-    cards.forEach(c => $("lista").appendChild(c));
-  });
+  parar = onSnapshot(q, (snap) => { ultima = snap; desenhar(); });
 }
 
 async function montarCard(d) {
@@ -127,10 +148,12 @@ async function montarCard(d) {
   el.className = "card";
   el.innerHTML = `
     <div class="topo">
-      <div class="produto">${esc(e.produto)}</div>
+      <div class="produto">${esc(e.marcaModelo || e.produto)}</div>
       <span class="etq ${esc(status)}">${nomes[status] || esc(status)}</span>
     </div>
-    <div class="meta">${esc(e.nome)} • ${esc(e.whatsapp)} • ${esc(e.estado)} • ${esc(data)}</div>
+    <div class="meta">${esc(e.categoria)}${e.categoria ? " • " : ""}${esc(e.estado)}</div>
+    <div class="valor-pedido">${e.valor ? "Quer receber: R$ " + Number(e.valor).toLocaleString("pt-BR") : ""}</div>
+    <div class="meta">${esc(e.nome)} • ${esc(e.whatsapp)} • ${esc(data)}</div>
     <div class="desc">${esc(e.descricao) || "<i>Sem descrição.</i>"}</div>
     <div class="fotos">
       ${fotosUrls.map(u => `<img src="${u}" alt="Foto" class="foto">`).join("")}
