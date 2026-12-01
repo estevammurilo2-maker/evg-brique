@@ -13,15 +13,25 @@
   .logo { font-size:22px; font-weight:bold; letter-spacing:2px; color:var(--dourado); }
   .logo span { color:var(--texto); }
   main { max-width:760px; margin:0 auto; padding:16px; }
-  input { width:100%; padding:12px; margin:8px 0; border-radius:8px; border:1px solid #3a3a3a; background:#0f0f0f; color:var(--texto); font-size:16px; }
+  input, textarea { width:100%; padding:12px; margin:8px 0; border-radius:8px; border:1px solid #3a3a3a; background:#0f0f0f; color:var(--texto); font-size:16px; font-family: Arial, Helvetica, sans-serif; }
+  textarea { min-height:85px; resize:vertical; }
   button { padding:12px 18px; border:0; border-radius:8px; font-size:15px; font-weight:bold; cursor:pointer; background:linear-gradient(90deg,var(--dourado),var(--dourado2)); color:#111; }
   button.sec { background:#262626; color:var(--texto); border:1px solid #3a3a3a; }
   button.perigo { background:#3a1717; color:#ff9d9d; border:1px solid #5a2525; }
+  button.ok-btn { background:#1d3a1d; color:#9ff09f; border:1px solid #2f5c2f; }
   #login { max-width:380px; margin:60px auto; background:var(--card); padding:24px; border-radius:14px; border:1px solid #2a2a2a; }
   #login h2 { margin-top:0; color:var(--dourado); }
   #erroLogin { color:#ff9d9d; margin-top:10px; min-height:20px; }
   #painel { display:none; }
+
+  /* Abas internas do admin */
+  .admin-tabs { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:18px; background:var(--card); padding:6px; border-radius:12px; border:1px solid #2a2a2a; }
+  .admin-tab { background:transparent; color:var(--cinza); border:0; padding:11px; border-radius:8px; font-size:15px; font-weight:bold; cursor:pointer; }
+  .admin-tab.active { background:linear-gradient(90deg,var(--dourado),var(--dourado2)); color:#111; }
+
   .card { background:var(--card); border:1px solid #2a2a2a; border-radius:14px; padding:16px; margin-bottom:18px; }
+  .card h3 { margin:0 0 12px; color:var(--dourado2); font-size:18px; }
+  label { display:block; font-size:13px; color:var(--dourado2); font-weight:bold; margin-top:8px; }
   .topo { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center; }
   .produto { font-size:20px; font-weight:bold; color:var(--dourado2); }
   .meta { color:var(--cinza); font-size:14px; }
@@ -31,15 +41,26 @@
   .fotos img.grande { grid-column:1 / -1; height:auto; max-height:70vh; object-fit:contain; background:#000; }
   .acoes { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:center; }
   .acoes a { text-decoration:none; }
-  select { padding:11px; border-radius:8px; background:#0f0f0f; color:var(--texto); border:1px solid #3a3a3a; font-size:15px; }
+  select { padding:11px; border-radius:8px; background:#0f0f0f; color:var(--texto); border:1px solid #3a3a3a; font-size:15px; width:100%; margin:8px 0; }
+  .acoes select { width:auto; margin:0; }
   .etq { display:inline-block; padding:3px 10px; border-radius:20px; font-size:12px; font-weight:bold; }
   .novo { background:#d4af37; color:#111; }
   .negociando { background:#1f3a5a; color:#9fd0ff; }
   .fechado { background:#1d3a1d; color:#9ff09f; }
   .descartado { background:#333; color:#aaa; }
+  .disponivel { background:#1d3a1d; color:#9ff09f; }
+  .vendido { background:#3a1717; color:#ff9d9d; }
   .barra-topo { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; }
+  .barra-topo select { width:auto; margin:0; }
   .valor-pedido { font-size:18px; font-weight:bold; color:var(--dourado); margin:6px 0 0; }
-  #vazio { text-align:center; color:var(--cinza); margin-top:40px; }
+  #vazio, #vazioEstoque { text-align:center; color:var(--cinza); margin-top:24px; }
+  .prev-foto-estoque { margin-top:8px; max-width:180px; border-radius:8px; border:1px solid var(--dourado); display:none; }
+  .estoque-item { display:flex; gap:14px; align-items:flex-start; }
+  .estoque-item img { width:92px; height:92px; object-fit:cover; border-radius:10px; border:1px solid #333; flex:none; background:#0f0f0f; }
+  .estoque-info { flex:1; min-width:0; }
+  .aviso-admin { margin-top:10px; padding:10px; border-radius:8px; font-size:14px; display:none; }
+  .aviso-ok { display:block; background:#1d2b14; color:#b8f08a; border:1px solid #3d5a25; }
+  .aviso-erro { display:block; background:#2b1414; color:#ff9d9d; border:1px solid #5a2525; }
 </style>
 </head>
 <body>
@@ -57,26 +78,76 @@
     <div class="logo">EVG <span>BRIQUE</span></div>
     <button class="sec" id="sair">Sair</button>
   </header>
+
   <main>
-    <div class="barra-topo">
-      <span id="contador" class="meta"></span>
-      <select id="filtro">
-        <option value="todos">Todos</option>
-        <option value="novo">Novos</option>
-        <option value="negociando">Em negociação</option>
-        <option value="fechado">Fechados</option>
-        <option value="descartado">Descartados</option>
-      </select>
-    </div>
-    <div id="lista"></div>
-    <div id="vazio" style="display:none">Nenhum envio ainda. Quando um cliente mandar, aparece aqui.</div>
+    <nav class="admin-tabs">
+      <button type="button" class="admin-tab active" id="abaEnvios">📥 Envios (Compras)</button>
+      <button type="button" class="admin-tab" id="abaEstoque">📦 Estoque (Vitrine)</button>
+    </nav>
+
+    <!-- ABA 1: ENVIOS -->
+    <section id="secEnvios">
+      <div class="barra-topo">
+        <span id="contador" class="meta"></span>
+        <select id="filtro">
+          <option value="todos">Todos</option>
+          <option value="novo">Novos</option>
+          <option value="negociando">Em negociação</option>
+          <option value="fechado">Fechados</option>
+          <option value="descartado">Descartados</option>
+        </select>
+      </div>
+      <div id="lista"></div>
+      <div id="vazio" style="display:none">Nenhum envio ainda. Quando um cliente mandar, aparece aqui.</div>
+    </section>
+
+    <!-- ABA 2: ESTOQUE -->
+    <section id="secEstoque" style="display:none">
+      <form id="formEstoque" class="card">
+        <h3>Adicionar item à vitrine</h3>
+
+        <label for="estTitulo">Produto (marca, modelo e detalhes principais)</label>
+        <input type="text" id="estTitulo" required placeholder="Ex: iPhone 11 64GB Saúde 88% ou Xbox 360 RGH">
+
+        <label for="estCategoria">Categoria</label>
+        <select id="estCategoria">
+          <option value="Celular">Celular</option>
+          <option value="Console de videogame">Console de videogame</option>
+          <option value="Controle ou acessório">Controle ou acessório</option>
+          <option value="Notebook ou computador">Notebook ou computador</option>
+          <option value="Outro eletrônico">Outro eletrônico</option>
+        </select>
+
+        <label for="estCondicao">Condição</label>
+        <input type="text" id="estCondicao" placeholder="Ex: Seminovo revisado • Face ID ok • Acompanha cabo">
+
+        <label for="estPreco">Preço de venda (R$)</label>
+        <input type="text" id="estPreco" inputmode="numeric" required placeholder="Ex: 1150">
+
+        <label for="estDescricao">Descrição adicional (opcional)</label>
+        <textarea id="estDescricao" placeholder="Detalhes de bateria, armazenamento, garantia da loja, etc."></textarea>
+
+        <label for="estFoto">Foto do produto</label>
+        <input type="file" id="estFoto" accept="image/*" required>
+        <img id="estPrevia" class="prev-foto-estoque" alt="Prévia da foto">
+
+        <button type="submit" id="btnSalvarEstoque" style="width:100%;margin-top:10px">Publicar na vitrine</button>
+        <div id="avisoEstoque" class="aviso-admin"></div>
+      </form>
+
+      <div id="listaEstoqueAdmin"></div>
+      <div id="vazioEstoque" style="display:none">Nenhum item cadastrado no estoque ainda.</div>
+    </section>
   </main>
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, query, orderBy, limit, onSnapshot, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {
+  getFirestore, collection, query, orderBy, limit, onSnapshot,
+  doc, updateDoc, deleteDoc, addDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 
 const app = initializeApp(firebaseConfig);
@@ -86,6 +157,7 @@ const db = getFirestore(app);
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 
+// ----- Login / Logout -----
 $("entrar").onclick = async () => {
   $("erroLogin").textContent = "";
   try {
@@ -97,20 +169,42 @@ $("entrar").onclick = async () => {
 $("senha").addEventListener("keydown", (e) => { if (e.key === "Enter") $("entrar").click(); });
 $("sair").onclick = () => signOut(auth);
 
-let parar = null;
+// ----- Alternância entre abas Envios / Estoque -----
+$("abaEnvios").onclick = () => {
+  $("abaEnvios").classList.add("active");
+  $("abaEstoque").classList.remove("active");
+  $("secEnvios").style.display = "block";
+  $("secEstoque").style.display = "none";
+};
+$("abaEstoque").onclick = () => {
+  $("abaEstoque").classList.add("active");
+  $("abaEnvios").classList.remove("active");
+  $("secEstoque").style.display = "block";
+  $("secEnvios").style.display = "none";
+};
+
+let pararEnvios = null;
+let pararEstoque = null;
+
 onAuthStateChanged(auth, (user) => {
   if (user) {
     $("login").style.display = "none";
     $("painel").style.display = "block";
-    iniciar();
+    iniciarEnvios();
+    iniciarEstoque();
   } else {
-    if (parar) { parar(); parar = null; }
+    if (pararEnvios) { pararEnvios(); pararEnvios = null; }
+    if (pararEstoque) { pararEstoque(); pararEstoque = null; }
     $("painel").style.display = "none";
     $("login").style.display = "block";
     $("lista").innerHTML = "";
+    $("listaEstoqueAdmin").innerHTML = "";
   }
 });
 
+// ==========================================
+// 1. ENVIOS (Clientes querendo vender)
+// ==========================================
 function linkWhatsApp(numero, produto) {
   let d = String(numero).replace(/\D/g, "");
   if (d.length === 10 || d.length === 11) d = "55" + d;
@@ -132,9 +226,9 @@ async function desenhar() {
 }
 $("filtro").onchange = desenhar;
 
-function iniciar() {
+function iniciarEnvios() {
   const q = query(collection(db, "envios"), orderBy("criadoEm", "desc"), limit(40));
-  parar = onSnapshot(q, (snap) => { ultima = snap; desenhar(); });
+  pararEnvios = onSnapshot(q, (snap) => { ultima = snap; desenhar(); });
 }
 
 async function montarCard(d) {
@@ -154,7 +248,6 @@ async function montarCard(d) {
     <div class="meta">${esc(e.categoria)}${e.categoria ? " • " : ""}${esc(e.estado)}</div>
     <div class="valor-pedido">${e.valor ? "Quer receber: R$ " + Number(e.valor).toLocaleString("pt-BR") : ""}</div>
     <div class="meta">${esc(e.nome)} • ${esc(e.whatsapp)} • ${esc(data)}</div>
-    ${e.bairroCidade ? `<div class="meta">Local: ${esc(e.bairroCidade)}</div>` : ""}
     <div class="desc">${esc(e.descricao) || "<i>Sem descrição.</i>"}</div>
     <div class="fotos">
       ${fotosUrls.map(u => `<img src="${u}" alt="Foto" class="foto">`).join("")}
@@ -175,6 +268,134 @@ async function montarCard(d) {
     await deleteDoc(doc(db, "envios", d.id));
   };
   return el;
+}
+
+// ==========================================
+// 2. ESTOQUE (Vitrine da loja)
+// ==========================================
+function lerImagem(file) {
+  return new Promise((ok, erro) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); ok(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); erro(new Error("imagem")); };
+    img.src = url;
+  });
+}
+
+async function comprimirFotoEstoque(file) {
+  const tentativas = [[850, 0.72], [650, 0.58], [500, 0.48]];
+  const img = await lerImagem(file);
+  for (const [lado, q] of tentativas) {
+    const escRatio = Math.min(1, lado / Math.max(img.width, img.height));
+    const c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(img.width * escRatio));
+    c.height = Math.max(1, Math.round(img.height * escRatio));
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    const dataUrl = c.toDataURL("image/jpeg", q);
+    if (dataUrl.length <= 750000) return dataUrl;
+  }
+  throw new Error("foto_grande");
+}
+
+$("estFoto").addEventListener("change", () => {
+  const f = $("estFoto").files[0];
+  if (!f) { $("estPrevia").style.display = "none"; return; }
+  const url = URL.createObjectURL(f);
+  $("estPrevia").src = url;
+  $("estPrevia").style.display = "block";
+});
+
+function mostrarAvisoEstoque(tipo, texto) {
+  const el = $("avisoEstoque");
+  el.className = "aviso-admin " + (tipo === "ok" ? "aviso-ok" : "aviso-erro");
+  el.textContent = texto;
+}
+
+$("formEstoque").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("avisoEstoque").className = "aviso-admin";
+
+  const arquivo = $("estFoto").files[0];
+  const precoNum = Number($("estPreco").value.replace(/\D/g, ""));
+  if (!arquivo) return mostrarAvisoEstoque("erro", "Escolha uma foto do produto.");
+  if (!precoNum) return mostrarAvisoEstoque("erro", "Informe um preço válido.");
+
+  $("btnSalvarEstoque").disabled = true;
+  $("btnSalvarEstoque").textContent = "Publicando...";
+
+  try {
+    const fotoBase64 = await comprimirFotoEstoque(arquivo);
+    await addDoc(collection(db, "estoque"), {
+      titulo: $("estTitulo").value.trim(),
+      categoria: $("estCategoria").value,
+      condicao: $("estCondicao").value.trim(),
+      preco: precoNum,
+      descricao: $("estDescricao").value.trim(),
+      foto: fotoBase64,
+      status: "disponivel",
+      criadoEm: serverTimestamp()
+    });
+    $("formEstoque").reset();
+    $("estPrevia").style.display = "none";
+    mostrarAvisoEstoque("ok", "Item publicado na vitrine com sucesso!");
+  } catch (err) {
+    console.error(err);
+    if (err.message === "foto_grande") mostrarAvisoEstoque("erro", "A foto ficou grande demais para o banco. Tente outra imagem.");
+    else mostrarAvisoEstoque("erro", "Erro ao publicar item. Verifique sua conexão.");
+  } finally {
+    $("btnSalvarEstoque").disabled = false;
+    $("btnSalvarEstoque").textContent = "Publicar na vitrine";
+  }
+});
+
+function iniciarEstoque() {
+  const q = query(collection(db, "estoque"), orderBy("criadoEm", "desc"), limit(60));
+  pararEstoque = onSnapshot(q, (snap) => {
+    const listaEl = $("listaEstoqueAdmin");
+    listaEl.innerHTML = "";
+    if (snap.empty) {
+      $("vazioEstoque").style.display = "block";
+      return;
+    }
+    $("vazioEstoque").style.display = "none";
+
+    snap.docs.forEach((d) => {
+      const item = d.data();
+      const vendido = item.status === "vendido";
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="estoque-item">
+          ${item.foto ? `<img src="${item.foto}" alt="${esc(item.titulo)}">` : ""}
+          <div class="estoque-info">
+            <div class="topo">
+              <div class="produto" style="font-size:17px">${esc(item.titulo)}</div>
+              <span class="etq ${vendido ? "vendido" : "disponivel"}">${vendido ? "Vendido" : "Disponível"}</span>
+            </div>
+            <div class="meta">${esc(item.categoria)}${item.condicao ? " • " + esc(item.condicao) : ""}</div>
+            <div class="valor-pedido">R$ ${Number(item.preco || 0).toLocaleString("pt-BR")}</div>
+            ${item.descricao ? `<div class="desc">${esc(item.descricao)}</div>` : ""}
+            <div class="acoes">
+              <button type="button" class="${vendido ? "ok-btn" : "sec"} btn-status">
+                ${vendido ? "Marcar disponível" : "Marcar vendido"}
+              </button>
+              <button type="button" class="perigo btn-del">Excluir</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      card.querySelector(".btn-status").onclick = () => {
+        updateDoc(doc(db, "estoque", d.id), { status: vendido ? "disponivel" : "vendido" });
+      };
+      card.querySelector(".btn-del").onclick = async () => {
+        if (!confirm("Remover este item do estoque?")) return;
+        await deleteDoc(doc(db, "estoque", d.id));
+      };
+      listaEl.appendChild(card);
+    });
+  });
 }
 </script>
 </body>
