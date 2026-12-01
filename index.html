@@ -8,31 +8,40 @@
 <meta property="og:title" content="EVG Brique - Venda pra gente">
 <meta property="og:description" content="Envie as fotos do seu produto e receba uma proposta. Avaliação grátis e sem compromisso.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0b0b'/%3E%3Ctext x='32' y='42' font-size='26' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23d4af37'%3EEVG%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="icone.png" type="image/png">
+<meta property="og:image" content="https://estevammurilo2-maker.github.io/evg-brique/logo.png">
 <style>
   :root { --preto:#0b0b0b; --card:#161616; --dourado:#d4af37; --dourado2:#f1d77a; --texto:#f2f2f2; --cinza:#a9a9a9; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--preto); color:var(--texto); font-family: Arial, Helvetica, sans-serif; line-height:1.5; }
   header { text-align:center; padding:36px 16px 12px; }
+  .logo-img { display:block; margin:0 auto; width:170px; height:170px; filter:drop-shadow(0 0 18px rgba(212,175,55,.35)); }
   .logo { font-size:34px; font-weight:bold; letter-spacing:3px; color:var(--dourado); }
-  .linha { width:80px; height:3px; background:linear-gradient(90deg,var(--dourado),var(--dourado2)); margin:12px auto; border-radius:2px; }
+  .linha { width:120px; height:3px; background:linear-gradient(90deg,var(--dourado),var(--dourado2)); margin:12px auto; border-radius:2px; }
   header p { color:var(--cinza); margin:6px auto 0; max-width:480px; }
-  .selo { display:inline-block; margin-top:14px; padding:8px 16px; border:1px solid var(--dourado); border-radius:30px; color:var(--dourado2); font-size:14px; font-weight:bold; }
+  .selo { display:inline-block; margin-top:14px; padding:8px 16px; border:2px solid var(--dourado); box-shadow:0 0 14px rgba(212,175,55,.25); border-radius:30px; color:var(--dourado2); font-size:14px; font-weight:bold; }
   main { max-width:560px; margin:0 auto; padding:16px; }
-  form { background:var(--card); border:1px solid #2a2a2a; border-radius:14px; padding:20px; }
+  form { background:var(--card); border:2px solid var(--dourado); border-radius:16px; padding:20px; box-shadow:0 0 0 4px #0b0b0b, 0 0 0 5px rgba(212,175,55,.45), 0 0 28px rgba(212,175,55,.22); }
   label { display:block; margin:16px 0 6px; color:var(--dourado2); font-weight:bold; font-size:15px; }
   .dica { color:var(--cinza); font-size:13px; margin:-2px 0 6px; }
   input[type=text], input[type=tel], textarea, select {
-    width:100%; padding:12px; border-radius:8px; border:1px solid #3a3a3a; background:#0f0f0f; color:var(--texto); font-size:16px;
+    width:100%; padding:12px; border-radius:8px; border:1px solid rgba(212,175,55,.55); background:#0f0f0f; color:var(--texto); font-size:16px;
   }
-  input:focus, textarea:focus, select:focus { outline:2px solid var(--dourado); }
+  input:focus, textarea:focus, select:focus { outline:2px solid var(--dourado2); border-color:var(--dourado2); }
   textarea { min-height:100px; resize:vertical; }
-  .foto-box { display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; margin:22px 0 0; padding:26px 16px; border:2px dashed var(--dourado); border-radius:14px; background:rgba(212,175,55,.08); color:var(--dourado); cursor:pointer; }
+  .foto-box { display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; margin:22px 0 0; padding:24px 16px; border:2px dashed var(--dourado); border-radius:14px; background:rgba(212,175,55,.08); color:var(--dourado); }
   .foto-box strong { font-size:18px; color:var(--dourado2); }
-  .foto-box span { font-size:13px; color:var(--cinza); font-weight:normal; }
+  .foto-box span.sub { font-size:13px; color:var(--cinza); font-weight:normal; }
   .foto-box.cheio { border-style:solid; background:rgba(212,175,55,.14); }
+  .foto-botoes { display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%; margin-top:6px; }
+  .btn-foto { display:flex; align-items:center; justify-content:center; gap:8px; padding:13px 8px; border-radius:10px; font-size:15px; font-weight:bold; cursor:pointer; border:2px solid var(--dourado); background:linear-gradient(90deg,var(--dourado),var(--dourado2)); color:#111; }
+  .btn-foto.sec { background:transparent; color:var(--dourado2); }
+  .btn-foto:disabled { opacity:.45; cursor:not-allowed; }
+  .btn-foto svg { width:22px; height:22px; flex:none; }
   .previas { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px; }
-  .previas img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:8px; border:1px solid var(--dourado); }
+  .previa { position:relative; }
+  .previa img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:8px; border:2px solid var(--dourado); display:block; }
+  .previa button { position:absolute; top:-7px; right:-7px; width:26px; height:26px; border-radius:50%; border:2px solid #0b0b0b; background:#c0392b; color:#fff; font-size:15px; line-height:1; cursor:pointer; padding:0; }
   .opc { color:var(--cinza); font-weight:normal; font-size:13px; }
   .valor { position:relative; }
   .valor span { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--dourado2); font-weight:bold; }
@@ -59,7 +68,7 @@
 </head>
 <body>
 <header>
-  <div class="logo">EVG BRIQUE</div>
+  <img src="logo.png" alt="EVG Brique" class="logo-img" width="170" height="170">
   <div class="linha"></div>
   <p>Quer vender seu Xbox, console, celular, game ou eletrônico? Preencha abaixo, mande as fotos, e a gente te chama no WhatsApp com uma proposta.</p>
   <div class="selo">Avaliação grátis e sem compromisso</div>
@@ -71,8 +80,11 @@
     <input type="text" id="nome" required maxlength="80" placeholder="Ex: João Silva">
 
     <label for="whatsapp">Seu WhatsApp</label>
-    <p class="dica">Com DDD. Ex: 11 91234-5678</p>
-    <input type="tel" id="whatsapp" required maxlength="20" placeholder="(11) 91234-5678">
+    <p class="dica">Com DDD. Ex: (31) 99999-9999</p>
+    <input type="tel" id="whatsapp" required maxlength="15" inputmode="numeric" placeholder="(31) 99999-9999">
+
+    <label for="bairroCidade">Bairro e cidade</label>
+    <input type="text" id="bairroCidade" required maxlength="100" placeholder="Digite o bairro e a cidade">
 
     <label for="categoria">Categoria do produto</label>
     <select id="categoria" required>
@@ -106,12 +118,16 @@
     <p class="dica">Tempo de uso, o que acompanha (controle, cabos, caixa) e se tem algum defeito.</p>
     <textarea id="descricao" maxlength="1500"></textarea>
 
-    <label for="fotos" class="foto-box" id="fotoBox">
-      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2.2l1.4-2h6.8l1.4 2H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6"/></svg>
-      <strong>Toque aqui para adicionar as fotos</strong>
-      <span>De 1 a 4 fotos. Mostre o produto por todos os lados, com a tela ligada se tiver.</span>
-    </label>
-    <input type="file" id="fotos" accept="image/*" multiple style="display:none">
+    <div class="foto-box" id="fotoBox">
+      <strong id="fotoTitulo">Adicione as fotos do produto</strong>
+      <span class="sub">De 1 a 4 fotos. Mostre o produto por todos os lados, com a tela ligada se tiver.</span>
+      <div class="foto-botoes">
+        <button type="button" class="btn-foto" id="btnCamera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2.2l1.4-2h6.8l1.4 2H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6"/></svg> Tirar foto</button>
+        <button type="button" class="btn-foto sec" id="btnArquivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg> Da galeria</button>
+      </div>
+    </div>
+    <input type="file" id="fotoCamera" accept="image/*" capture="environment" style="display:none">
+    <input type="file" id="fotosArquivo" accept="image/*" multiple style="display:none">
     <div class="previas" id="previas"></div>
 
     <div class="armadilha" aria-hidden="true">
@@ -165,24 +181,59 @@ import { contato } from "./contato.js";
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-// ----- Prévia das fotos escolhidas -----
-const campoFotos = document.getElementById("fotos");
+// ----- Fotos: câmera e galeria (até 4) -----
+let selecionadas = [];
+const MAX_FOTOS = 4;
 const caixaFotos = document.getElementById("fotoBox");
+const tituloFotos = document.getElementById("fotoTitulo");
 const previas = document.getElementById("previas");
-campoFotos.addEventListener("change", () => {
+const btnCamera = document.getElementById("btnCamera");
+const btnArquivo = document.getElementById("btnArquivo");
+const campoCamera = document.getElementById("fotoCamera");
+const campoArquivo = document.getElementById("fotosArquivo");
+let urlsPrevia = [];
+
+function desenharFotos() {
+  urlsPrevia.forEach(u => URL.revokeObjectURL(u)); urlsPrevia = [];
   previas.innerHTML = "";
-  const lista = Array.from(campoFotos.files);
-  caixaFotos.classList.toggle("cheio", lista.length > 0);
-  caixaFotos.querySelector("strong").textContent = lista.length
-    ? (lista.length + (lista.length === 1 ? " foto escolhida" : " fotos escolhidas") + " (toque para trocar)")
-    : "Toque aqui para adicionar as fotos";
-  lista.slice(0, 4).forEach(f => {
-    const img = document.createElement("img");
-    img.alt = "Foto escolhida";
-    img.src = URL.createObjectURL(f);
-    img.onload = () => URL.revokeObjectURL(img.src);
-    previas.appendChild(img);
+  caixaFotos.classList.toggle("cheio", selecionadas.length > 0);
+  tituloFotos.textContent = selecionadas.length
+    ? selecionadas.length + " de " + MAX_FOTOS + (selecionadas.length === 1 ? " foto adicionada" : " fotos adicionadas")
+    : "Adicione as fotos do produto";
+  selecionadas.forEach((f, i) => {
+    const url = URL.createObjectURL(f); urlsPrevia.push(url);
+    const box = document.createElement("div"); box.className = "previa";
+    const img = document.createElement("img"); img.src = url; img.alt = "Foto " + (i + 1);
+    const x = document.createElement("button"); x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "Remover foto " + (i + 1));
+    x.onclick = () => { selecionadas.splice(i, 1); desenharFotos(); };
+    box.appendChild(img); box.appendChild(x); previas.appendChild(box);
   });
+  const cheio = selecionadas.length >= MAX_FOTOS;
+  btnCamera.disabled = cheio; btnArquivo.disabled = cheio;
+}
+function adicionarFotos(lista) {
+  let passou = false;
+  for (const f of lista) {
+    if (selecionadas.length >= MAX_FOTOS) { passou = true; break; }
+    selecionadas.push(f);
+  }
+  desenharFotos();
+  if (passou) mostrar("erro", "Máximo de 4 fotos. As extras não foram adicionadas.");
+}
+btnCamera.addEventListener("click", () => campoCamera.click());
+btnArquivo.addEventListener("click", () => campoArquivo.click());
+campoCamera.addEventListener("change", () => { adicionarFotos(Array.from(campoCamera.files)); campoCamera.value = ""; });
+campoArquivo.addEventListener("change", () => { adicionarFotos(Array.from(campoArquivo.files)); campoArquivo.value = ""; });
+
+// ----- Máscara do telefone: (31) 99999-9999 -----
+document.getElementById("whatsapp").addEventListener("input", (e) => {
+  let d = e.target.value.replace(/\D/g, "").slice(0, 11);
+  let r = d;
+  if (d.length > 10) r = "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7);
+  else if (d.length > 6) r = "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6);
+  else if (d.length > 2) r = "(" + d.slice(0, 2) + ") " + d.slice(2);
+  else if (d.length > 0) r = "(" + d;
+  e.target.value = r;
 });
 
 const form = document.getElementById("form");
@@ -239,7 +290,7 @@ form.addEventListener("submit", async (e) => {
   const falta = ESPERA_MS - (Date.now() - lerEspera());
   if (falta > 0) return mostrar("erro", "Aguarde " + Math.ceil(falta / 1000) + " segundos para enviar outro produto.");
 
-  const fotos = Array.from(document.getElementById("fotos").files);
+  const fotos = selecionadas.slice();
   if (fotos.length === 0) return mostrar("erro", "Envie pelo menos 1 foto do produto.");
   if (fotos.length > 4) return mostrar("erro", "Envie no máximo 4 fotos.");
 
@@ -256,6 +307,7 @@ form.addEventListener("submit", async (e) => {
     await addDoc(collection(db, "envios"), {
       nome: document.getElementById("nome").value.trim(),
       whatsapp: document.getElementById("whatsapp").value.trim(),
+      bairroCidade: document.getElementById("bairroCidade").value.trim(),
       produto: marcaModelo,
       categoria: document.getElementById("categoria").value,
       marcaModelo: marcaModelo,
@@ -271,8 +323,7 @@ form.addEventListener("submit", async (e) => {
     gravarEspera();
     barraInterna.style.width = "100%";
     form.reset();
-    previas.innerHTML = ""; caixaFotos.classList.remove("cheio");
-    caixaFotos.querySelector("strong").textContent = "Toque aqui para adicionar as fotos";
+    selecionadas = []; desenharFotos();
     mostrar("ok", "Recebemos seu envio! Em breve a EVG Brique te chama no WhatsApp.");
   } catch (err) {
     console.error(err);

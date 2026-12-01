@@ -154,6 +154,7 @@ async function montarCard(d) {
     <div class="meta">${esc(e.categoria)}${e.categoria ? " • " : ""}${esc(e.estado)}</div>
     <div class="valor-pedido">${e.valor ? "Quer receber: R$ " + Number(e.valor).toLocaleString("pt-BR") : ""}</div>
     <div class="meta">${esc(e.nome)} • ${esc(e.whatsapp)} • ${esc(data)}</div>
+    ${e.bairroCidade ? `<div class="meta">Local: ${esc(e.bairroCidade)}</div>` : ""}
     <div class="desc">${esc(e.descricao) || "<i>Sem descrição.</i>"}</div>
     <div class="fotos">
       ${fotosUrls.map(u => `<img src="${u}" alt="Foto" class="foto">`).join("")}
